@@ -17,40 +17,36 @@ pipeline, and the disclosure.
 
 **Security**
 
-Every reported flaw gets an advisory and a fix in the same release. Three so far. The
-first was mine: the shipped compose file published `8787` on all interfaces, the first-run
-setup had no rate limit, and a fresh install was reachable before it had a password. Fixed
-in 0.5.0. The rest came from people running it on public hosts, credited on each advisory.
+Two advisories published so far, both fixed in 0.5.0. The first was mine:
+[GHSA-64h8-f3pj-3589](https://github.com/biaastell-ui/torquex/security/advisories/GHSA-64h8-f3pj-3589)
+— the compose file published `8787` on all interfaces, the setup form counted no failed
+attempts, and a fresh install was reachable before it had a password.
+[GHSA-2qc3-xgh9-q2g7](https://github.com/biaastell-ui/torquex/security/advisories/GHSA-2qc3-xgh9-q2g7)
+— the JWT signing key sat in `data/` next to the task workspaces, so a backup of that
+directory was enough to mint admin tokens.
 
 **Merged upstream**
 
 RuoJi6/ARTEX:
 
-- `#208` the runtime image kept `gcc` and `python3-dev` from the build stage. Multi-stage now.
-- `#221` settings page had Chinese strings hardcoded in the component instead of the message table.
-- `#236` Node came from `curl … | bash`. Pinned tarball, SHA-256 checked in the Dockerfile.
+- [#176](https://github.com/RuoJi6/ARTEX/pull/176) docs: logo and licence notice were missing from the README.
+- [#122](https://github.com/RuoJi6/ARTEX/pull/122) the frontend build copy nested one directory deeper than the README assumed.
+- [#87](https://github.com/RuoJi6/ARTEX/pull/87) the resource-status build only compiled on Linux.
 
-Autumn-27/Norma `#7`: the SSE reader dropped its deadline whenever a provider stalled
-mid-stream, so a hung upstream looked like a long completion.
+Autumn-27/Norma
+[#13](https://github.com/Autumn-27/Norma/pull/13): tool-permission updates were written
+per key, so a failure halfway left the schema half-applied. One transaction now.
 
 **Open PRs**
 
-RuoJi6/ARTEX `#244`: bind published ports to `127.0.0.1` by default. The current default
-puts a console with no login rate limit on the internet, which is how the 800-instance
-census happened.
-
-**Other repos**
-
-modernc-org/sqlite `#312`: a `mode=ro` DSN on Windows resolved relative paths against the
-process CWD instead of the database's directory.
-
-projectdiscovery/dnsx `#744`: retry budget was spent on NXDOMAIN, so a slow resolver gave
-up on names that did exist.
+RuoJi6/ARTEX [#219](https://github.com/RuoJi6/ARTEX/pull/219): the web UI build step
+assumed its output directory existed. It is the same bug I hit as #122, arrived at from
+the other side.
 
 **Proposals**
 
-RuoJi6/ARTEX `#251`: keep `skills/` out of the image and mount it, so a user's custom
-skills stop being overwritten by an image update.
+RuoJi6/ARTEX [#251](https://github.com/RuoJi6/ARTEX/issues/251): keep `skills/` out of the
+image and mount it, so a user's own skills stop being overwritten by an image update.
 
 **Elsewhere**
 
