@@ -1,7 +1,4 @@
-### LET ME COOK
 
-Security engineering, mostly on the tooling side. I self-host what I audit, and I read the
-Dockerfile before the README.
 
 Most of my public repos are forks. That is intentional: each carries a branch on its way
 upstream, or a hardening pass upstream will not take. I fork to ship, not to collect.
